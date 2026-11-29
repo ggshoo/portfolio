@@ -152,3 +152,7 @@ a{color:inherit}
 .stat.logo .ph::after{display:none}
 .stat.has-photo.logo:hover .big,.stat.has-photo.logo:hover .what{color:#16262c}
 .stat.has-photo.logo:hover .where{color:#4c5f66}
+
+/* accomplishments: soft lilac behind the Personal view */
+.acc{transition:background-color .6s ease}
+.acc[data-view="personal"]{background-color:#e9e4f6}

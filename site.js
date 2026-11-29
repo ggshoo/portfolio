@@ -14,6 +14,7 @@
     b.addEventListener('click',function(){
       seg.forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
       document.querySelectorAll('.view').forEach(function(v){ v.hidden = v.id!==b.dataset.view; });
+      document.body.setAttribute('data-view', b.dataset.view);
     });
   });
 })();
