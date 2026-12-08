@@ -163,6 +163,10 @@ a{color:inherit}
 .tag{display:inline-flex;align-items:center;align-self:flex-start;padding:3px 10px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
 .tag.mine{background:#d8ebf6;color:#16262c}
 .tag.press{background:#e9e4f6;color:#2e2840}
-.item.mine:hover{background:#f1f8fc}
-.item.press:hover{background:#f6f3fb}
-.item{transition:background .25s ease;border-radius:6px}
+.writing-list{display:flex;flex-direction:column;gap:12px}
+.item{transition:background .25s ease;border-radius:8px}
+.item.mine,.item.press{border-bottom:none;padding:24px 20px}
+.item.mine{background:#eef6fb}
+.item.press{background:#f4f1fa}
+.item.mine:hover{background:#e2eff8}
+.item.press:hover{background:#ebe6f6}
