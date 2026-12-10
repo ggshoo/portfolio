@@ -173,7 +173,7 @@ a{color:inherit}
 
 /* KYNW card: hover shows a real preview of the KYNW web app (sample data) */
 .proj.kynw{position:relative}
-.proj.kynw .kprev{position:absolute;inset:0;z-index:1;background:#fff url(/images/kynw-preview.png) left top/cover no-repeat;opacity:0;transition:opacity .45s ease;pointer-events:none;border-radius:inherit}
+.proj.kynw .kprev{position:absolute;inset:0;z-index:1;background:#fff url(/images/kynw-preview.png) 14px 10px/calc(100% - 28px) auto no-repeat;opacity:0;transition:opacity .45s ease;pointer-events:none;border-radius:inherit}
 .proj.kynw .kprev .kgo{position:absolute;right:16px;bottom:14px;padding:8px 14px;border-radius:999px;background:#111;color:#fff;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 .proj.kynw:hover .kprev,.proj.kynw:focus-visible .kprev{opacity:1}
 .proj.kynw:hover{border-color:#cfcfcf}
