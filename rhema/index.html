@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhema Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1326);--ink:light-dark(#141a2e,#e8ebf5);--mute:light-dark(#5a6178,#9aa2bb);--line:light-dark(#e3e6ee,#232b45);--card:light-dark(#ffffff,#121a33);--band:light-dark(#1d3a8f,#14286a);--bandink:#ffffff;--acc:light-dark(#d9442b,#ff7a5c);--soft:light-dark(#f3f5fa,#161f3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.serif{font-family:Newsreader,Georgia,serif}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--band);color:var(--bandink)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap}
+.brand{font-family:Newsreader,Georgia,serif;font-size:24px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.35)}
+.tabs a[aria-current=page]{background:#fff;color:#1d3a8f;border-color:#fff}
+.hero{padding:40px 0 56px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:end}
+.ref{font-size:15px;font-weight:600;opacity:.8;margin:0 0 12px}
+.verse{font-family:Newsreader,Georgia,serif;font-size:clamp(26px,3.6vw,44px);line-height:1.2;margin:0;font-weight:400}
+.trans{margin:16px 0 0;font-size:14px;opacity:.75}
+.facts{display:grid;gap:14px}
+.fact{border-top:1px solid rgba(255,255,255,.3);padding-top:12px}
+.fact b{display:block;font-family:Newsreader,Georgia,serif;font-size:38px;line-height:1;font-weight:600}
+.fact span{font-size:14px;opacity:.85}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 0 40px}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.fact b{font-size:30px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#isaiah-2-4">Rhema Research</a>
+      <nav class="tabs" id="tabs" aria-label="Verses"></nav>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="ref" id="ref"></p>
+        <blockquote class="verse" id="verse"></blockquote>
+        <p class="trans" id="trans"></p>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+main{padding:32px 0 56px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{font-style:normal;opacity:.6;margin-left:6px}
+.search{flex:1 1 220px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+.list{display:grid;gap:14px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.res h3{font-family:Newsreader,Georgia,serif;font-size:23px;line-height:1.2;margin:0;font-weight:600}
+.meta{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:6px 0 10px}
+.res p{margin:0 0 10px;max-width:70ch}
+.use{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px;max-width:none!important}
+.use b{font-weight:600}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.tier{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.tier.self{background:var(--acc);color:#fff;border-color:var(--acc)}
+.src{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px}
+.src a{color:var(--mute);text-underline-offset:3px}
+.src a:hover{color:var(--ink)}
+.empty{color:var(--mute);padding:20px 0}
+aside h2{font-size:15px;font-weight:700;margin:0 0 10px}
+aside section{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:28px}
+aside ul{list-style:none;margin:0;padding:0}
+aside li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+aside li b{display:block;font-weight:600}
+aside li span{color:var(--mute);font-size:14px}
+aside a{text-underline-offset:3px}
+.word{font-family:Newsreader,Georgia,serif;font-size:22px}
+</style>
+<main>
+  <div class="wrap layout">
+    <div>
+      <div class="bar">
+        <div class="chips" id="chips"></div>
+        <input class="search" id="q" type="search" placeholder="Search" aria-label="Search resources">
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+    <aside>
+      <section><h2>Key words</h2><ul id="words"></ul></section>
+      <section><h2>Related passages</h2><ul id="related"></ul></section>
+      <section><h2>Study tools</h2><ul id="tools"></ul></section>
+    </aside>
+  </div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--mute);font-size:14px}
+</style>
+<footer><div class="wrap">Sources checked December 2026. Verse text: King James Version (public domain).</div></footer>
+
+<script>
+{
+const PASSAGES = [
+  {
+    id: "isaiah-2-4", book: "Isaiah", chapter: 2, verse: 4, ref: "Isaiah 2:4", tab: "Isaiah 2:4",
+    text: "And he shall judge among the nations, and shall rebuke many people: and they shall beat their swords into plowshares, and their spears into pruninghooks: nation shall not lift up sword against nation, neither shall they learn war any more.",
+    words: [
+      { w: "ḥereb", g: "sword" },
+      { w: "ʾēt (pl. ʾittîm)", g: "plowshare; some render it hoe or mattock" },
+      { w: "mazmērâ", g: "pruning hook" }
+    ],
+    related: [
+      { r: "Micah 4:1–3", n: "Near word-for-word parallel oracle", u: "https://www.biblegateway.com/passage/?search=Micah+4%3A1-4&version=KJV" },
+      { r: "Joel 3:10", n: "Reversal: plowshares into swords", u: "https://www.biblegateway.com/passage/?search=Joel+3%3A10&version=KJV" },
+      { r: "Isaiah 2:2–5", n: "The full oracle of the mountain of the Lord", u: "https://www.biblegateway.com/passage/?search=Isaiah+2%3A2-5&version=KJV" }
+    ],
+    tools: [
+      { r: "Bible Gateway", n: "Compare translations", u: "https://www.biblegateway.com/verse/en/Isaiah%202:4" },
+      { r: "Sefaria", n: "Hebrew text and Jewish commentary", u: "https://www.sefaria.org/Isaiah.2.4" },
+      { r: "Blue Letter Bible", n: "Interlinear and lexicon", u: "https://www.blueletterbible.org/kjv/isa/2/4/" }
+    ]
+  },
+  {
+    id: "matthew-25-35", book: "Matthew", chapter: 25, verse: 35, ref: "Matthew 25:35", tab: "Matthew 25:35",
+    text: "For I was an hungred, and ye gave me meat: I was thirsty, and ye gave me drink: I was a stranger, and ye took me in:",
+    words: [
+      { w: "xenos", g: "stranger, foreigner, guest" },
+      { w: "synēgagete", g: "you gathered in; welcomed" },
+      { w: "elachistos", g: "least (25:40, 45)" }
+    ],
+    related: [
+      { r: "Matthew 25:31–46", n: "The full judgment scene", u: "https://www.biblegateway.com/passage/?search=Matthew+25%3A31-46&version=KJV" },
+      { r: "Matthew 10:40–42", n: "Welcoming “little ones”; key to the “least” debate", u: "https://www.biblegateway.com/passage/?search=Matthew+10%3A40-42&version=KJV" },
+      { r: "Hebrews 13:2", n: "Hospitality to strangers", u: "https://www.biblegateway.com/passage/?search=Hebrews+13%3A2&version=KJV" },
+      { r: "Deuteronomy 10:19", n: "Love the stranger", u: "https://www.biblegateway.com/passage/?search=Deuteronomy+10%3A19&version=KJV" }
+    ],
+    tools: [
+      { r: "Bible Gateway", n: "Compare translations", u: "https://www.biblegateway.com/verse/en/Matthew%2025:35" },
+      { r: "Blue Letter Bible", n: "Interlinear and lexicon", u: "https://www.blueletterbible.org/kjv/mat/25/35/" }
+    ]
+  }
+];
+
+const TYPES = ["Organization", "Scholarship", "Art & places", "History"];
+
+/* tier: "self" = the organization or author cites the verse in its own words; "reported" = documented by others */
+const RESOURCES = [
+  { p: ["isaiah-2-4"], type: "Organization", name: "RAWtools", where: "Colorado Springs, CO", year: "2013",
+    sum: "Nonprofit started by Mennonite blacksmiths Fred and Mike Martin after the Sandy Hook shooting. Donated guns are forged into garden tools, alongside training in conflict resolution.",
+    use: "The guns-to-garden-tools work is a literal reading of Isaiah’s swords into plowshares; Mike Martin and Shane Claiborne tie it to Isaiah and Micah directly.",
+    tier: "self",
+    src: [["Christian Century, Claiborne & Martin (2019)", "https://www.christiancentury.org/opinion/why-and-how-we-beat-guns-garden-tools"], ["Mennonite Church USA", "https://mennoniteusa.org/?p=70291"], ["Christian Ethics Today", "https://christianethicstoday.com/wp/guns-to-garden-tools/"]] },
+
+  { p: ["isaiah-2-4"], type: "Organization", name: "Plowshares movement", where: "King of Prussia, PA, then international", year: "1980",
+    sum: "Christian pacifist anti-nuclear movement begun when the “Plowshares Eight,” including Daniel and Philip Berrigan, hammered on Mark 12A warhead nose cones at a General Electric plant.",
+    use: "Takes its name and method from Isaiah 2:4 and Micah 4:3: members enact the prophecy by symbolically disarming weapons.",
+    tier: "self",
+    src: [["Kings Bay Plowshares 7: history talk by Art Laffin", "https://kingsbayplowshares7.org/plowshares-history/"], ["Wikipedia", "https://en.wikipedia.org/wiki/Plowshares_movement"], ["Zinn Education Project", "https://www.zinnedproject.org/news/tdih/plowshares-eight-arrested/"]] },
+
+  { p: ["isaiah-2-4"], type: "Organization", name: "Swords to Plowshares", where: "San Francisco, CA", year: "1974",
+    sum: "Veteran service nonprofit founded by six Vietnam veterans; provides housing, legal help, and jobs support for low-income and homeless veterans.",
+    use: "The name comes from Isaiah 2:4 and stands for the move from soldier to civilian. The organization has no religious affiliation, a useful case of the verse’s civic reach.",
+    tier: "reported",
+    src: [["Next Avenue (2019)", "https://www.nextavenue.org/veterans-day-2019/"], ["Swords to Plowshares: about", "https://www.swords-to-plowshares.org/about"]] },
+
+  { p: ["isaiah-2-4"], type: "History", name: "Schwerter zu Pflugscharen (East Germany)", where: "German Democratic Republic", year: "1980–1989",
+    sum: "Protestant churches in East Germany began an annual “Decade of Peace” in 1980. Its materials used the image of the Soviet swords-into-plowshares statue, which became the badge of the independent peace movement.",
+    use: "The slogan cites the shared Isaiah/Micah prophecy; some patches name Micah 4. The movement fed the peace prayers at Leipzig’s Nikolai Church that preceded 1989.",
+    tier: "self",
+    src: [["German History in Documents: Richard Schröder account", "https://germanhistorydocs.org/en/two-germanies-1961-1989/ghdi:document-5051"], ["DDR history museum, Perleberg: patch", "https://brandenburg.museum-digital.de/object/80980"]] },
+
+  { p: ["isaiah-2-4"], type: "Art & places", name: "“Let Us Beat Swords into Ploughshares”", where: "UN Headquarters, New York", year: "1959",
+    sum: "Bronze by Soviet sculptor Evgeniy Vuchetich, given to the UN by the USSR. A man hammers a sword into a plowshare.",
+    use: "A direct visual rendering of the verse, placed by a Cold War power at the UN. Its image was later used by the East German church peace movement.",
+    tier: "self",
+    src: [["UN Gifts", "https://www.un.org/ungifts/let-us-beat-swords-ploughshares"], ["UN Photo", "https://media.un.org/photo/en/asset/oun7/oun7769992"]] },
+
+  { p: ["isaiah-2-4"], type: "Art & places", name: "The Isaiah Wall, Ralph Bunche Park", where: "First Ave at 43rd St, Manhattan", year: "Inscribed 1975",
+    sum: "Granite wall across from the UN, inscribed with Isaiah 2:4, in what NYC Parks calls the city’s first peace park.",
+    use: "Full verse carved in stone; a gathering place for demonstrations near the UN.",
+    tier: "self",
+    src: [["NYC Parks: The Isaiah Wall", "https://www.nycgovparks.org/parks/M203B/monuments/785"], ["NYC Parks: Ralph Bunche Park", "https://www.nycgovparks.org/parks/M203B"]] },
+
+  { p: ["isaiah-2-4"], type: "Art & places", name: "Isaiah’s Vision of Eternal Peace", where: "National Library of Israel, Jerusalem", year: "1982–1984",
+    sum: "Mordecai Ardon’s stained-glass triptych covering a full wall at the Givat Ram library building. The right panel shows guns and shells turned into spades.",
+    use: "Reads the prophecy through Jewish and Kabbalistic imagery, with the Isaiah Scroll forming Jerusalem’s walls.",
+    tier: "self",
+    src: [["Center for Israel Education", "https://israeled.org/isaiahs-vision-of-eternal-peace/"], ["Wikipedia: Mordecai Ardon", "https://en.wikipedia.org/wiki/Mordecai_Ardon"]] },
+
+  { p: ["isaiah-2-4"], type: "Art & places", name: "“Lo Yisa Goy” (song)", where: "Jewish tradition", year: "Traditional",
+    sum: "Antiwar song sung in Hebrew; its words are the second half of Isaiah 2:4. Some versions add Micah 4:4 (“every man ’neath his vine and fig tree”).",
+    use: "Shows the verse alive in Jewish liturgical and communal song, not only in Christian use.",
+    tier: "self",
+    src: [["Art & Theology: Advent, swords into plowshares", "https://artandtheology.org/tag/swords-into-plowshares/"]] },
+
+  { p: ["isaiah-2-4"], type: "Scholarship", name: "Isaiah 2:2–4 and Micah 4:1–3", where: "Intertext", year: "",
+    sum: "The same oracle appears almost word for word in both prophets. Commentators debate who borrowed from whom or whether both drew on a shared earlier source.",
+    use: "Any study of the verse should read both versions; Micah adds the vine-and-fig-tree line (4:4).",
+    tier: "reported",
+    src: [["ESV side by side", "https://www.esv.org/Is2.2-4%3BMi4.1-3/"], ["Sefaria: parallels with Isaiah 2", "https://voices.sefaria.org/sheets/272128"]] },
+
+  { p: ["isaiah-2-4"], type: "Scholarship", name: "Joel 3:10, the reversal", where: "Intertext", year: "",
+    sum: "Joel commands the opposite: beat plowshares into swords. Read together, the passages frame war and peace as a turning of the same metal.",
+    use: "Useful for showing the image was a known prophetic formula, used in both directions.",
+    tier: "reported",
+    src: [["Texts in Conversation", "https://intertextual.bible/p/1782"]] },
+
+  { p: ["isaiah-2-4"], type: "History", name: "Nixon’s inaugural Bibles", where: "Washington, DC", year: "1969, 1973",
+    sum: "Richard Nixon took both oaths of office with his hand on two family Bibles opened to Isaiah 2:2–4.",
+    use: "An example of the verse chosen for a state ceremony during the Vietnam War.",
+    tier: "reported",
+    src: [["Wikipedia: Swords to ploughshares", "https://en.wikipedia.org/wiki/Swords_to_ploughshares"]] },
+
+  { p: ["matthew-25-35"], type: "Organization", name: "Matthew 25: Ministries", where: "Blue Ash (Cincinnati), OH", year: "1991",
+    sum: "International humanitarian aid and disaster relief nonprofit started by the pastor of a suburban Cincinnati Baptist church. It rescues surplus and overstock goods from companies and ships them to people in need.",
+    use: "Its mission is to fulfill Matthew 25:34–40: food for the hungry, water for the thirsty, clothing, shelter, and medical care.",
+    tier: "self",
+    src: [["Wikipedia", "https://en.wikipedia.org/wiki/Matthew_25:_Ministries"], ["Charity Navigator", "https://www.charitynavigator.org/ein/311348100"], ["Baptist News Global", "https://baptistnews.com/?p=28390"]] },
+
+  { p: ["matthew-25-35"], type: "Organization", name: "Matthew 25 (PC(USA))", where: "Presbyterian Church (U.S.A.)", year: "2019",
+    sum: "Denomination-wide vision that grew out of the 2016 and 2018 General Assemblies. Congregations and presbyteries commit to building congregational vitality, dismantling structural racism, and eradicating systemic poverty.",
+    use: "Built on Matthew 25:31–46; churches formally sign on as “Matthew 25 congregations.” By 2021, nearly 900 congregations had joined.",
+    tier: "self",
+    src: [["PC(USA): Matthew 25", "https://www.pcusa.org/matthew25"], ["PC(USA): Matthew 25 FAQ (PDF)", "https://pcusa.org/sites/default/files/2024-11/Matthew-25-FAQ.pdf"], ["Presbyterian News Service (2021)", "https://www.pcusa.org/news/2021/10/19/matthew-25-and-decolonization/"]] },
+
+  { p: ["matthew-25-35"], type: "Organization", name: "Matthew House", where: "Toronto, with affiliates in Ottawa, Windsor, Fort Erie", year: "1998",
+    sum: "Refugee reception service founded by Anne Woolger with Canadian Baptist support. Provides shelter, settlement help, and mock refugee hearings for claimants who would otherwise be homeless.",
+    use: "Named for Matthew 25:35, “I was a stranger and you welcomed me.” Matthew House Ottawa states the same root.",
+    tier: "self",
+    src: [["Baptist Standard", "https://baptiststandard.com/news/texas/matthew-house-ministries-make-refugees-feel-at-home"], ["HuffPost Canada (2016)", "https://www.huffingtonpost.ca/2016/06/20/matthew-house-refugee-shelter_n_10070964.html"], ["Cardus: Matthew House Ottawa", "https://www.cardus.ca/research/faith-communities/perspectives-paper/matthew-house-ottawa/"]] },
+
+  { p: ["matthew-25-35"], type: "Organization", name: "“I Was a Stranger” Challenge", where: "Evangelical Immigration Table, USA", year: "2013",
+    sum: "A 40-day Scripture reading guide on immigration, launched by a coalition ranging from the Southern Baptist ERLC to Sojourners. Still available as a YouVersion plan.",
+    use: "Takes its title from Matthew 25:35; the launch video features leaders reading from Matthew 25.",
+    tier: "self",
+    src: [["ERLC press release", "https://erlc.com/press/evangelical-leaders-launch-i-was-a-stranger-immigration-prayer-challenge-and-video/"], ["YouVersion reading plan", "https://www.bible.com/reading-plans/3493"], ["PBS NewsHour", "https://www.pbs.org/newshour/politics/evangelicals-use-bible-to-push-immigration-reform"]] },
+
+  { p: ["matthew-25-35"], type: "Organization", name: "Catholic Worker Movement", where: "New York, now about 200 communities", year: "1933",
+    sum: "Founded by Dorothy Day and Peter Maurin. Autonomous houses of hospitality and farms feed and shelter people in need.",
+    use: "The movement calls the Works of Mercy, drawn especially from Matthew 25, its program; Day: “Our rule is the works of mercy.”",
+    tier: "self",
+    src: [["Catholic Worker: The Works of Mercy", "https://catholicworker.org/works-of-mercy-html/"], ["Catholic Worker: Christ Rooms", "https://catholicworker.org/christ-rooms/"], ["Wikipedia", "https://en.wikipedia.org/wiki/Catholic_Worker_Movement"]] },
+
+  { p: ["matthew-25-35"], type: "History", name: "Rule of St. Benedict, chapter 53", where: "Benedictine monasteries", year: "6th century",
+    sum: "Benedict’s chapter on receiving guests tells monks to welcome every guest as Christ, with special care for the poor and travelers.",
+    use: "Quotes Matthew 25:35 directly as the reason for hospitality. The root text for 1,500 years of monastic guesthouses.",
+    tier: "self",
+    src: [["CCEL: Rule, chapter 53", "https://ccel.org/ccel/benedict/rule/rule.lv.html"], ["Christian History Institute", "https://christianhistoryinstitute.org/magazine/article/welcoming-the-stranger"]] },
+
+  { p: ["matthew-25-35"], type: "Scholarship", name: "Who are “the least of these”?", where: "Matthew 25:40, 45", year: "",
+    sum: "A live debate. The inclusive reading sees all who are poor and in need. The exclusive reading, citing Matthew 10 and 12:46–50, sees Jesus’ followers, especially missionaries in need.",
+    use: "Shapes how organizations can fairly claim the verse; worth stating which reading a resource assumes.",
+    tier: "reported",
+    src: [["Jeannine Brown, Biola CCT", "https://cct.biola.edu/where-did-poor-go-who-are-least-these-gospel-matthew/"], ["Christianity Today (2015)", "https://christianitytoday.com/ct/2015/march-web-only/what-you-probably-dont-know-about-least-of-these.html"], ["Christian Century (2015)", "https://www.christiancentury.org/article/2015-05/scholars-say-least-these-may-not-be-poor"]] }
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let filter = "All", query = "";
+
+function current() {
+  const h = location.hash.slice(1);
+  return PASSAGES.find(p => p.id === h) || PASSAGES[0];
+}
+
+function render() {
+  const P = current();
+  document.title = P.ref + " · Rhema Research";
+  $("#tabs").innerHTML = PASSAGES.map(p => `<a href="#${p.id}"${p.id === P.id ? ' aria-current="page"' : ""}>${esc(p.tab)}</a>`).join("");
+  $("#ref").textContent = P.ref;
+  $("#verse").textContent = P.text;
+  $("#trans").textContent = "King James Version";
+
+  const mine = RESOURCES.filter(r => r.p.includes(P.id));
+  const orgs = mine.filter(r => r.type === "Organization").length;
+  const self = mine.filter(r => r.tier === "self").length;
+  $("#facts").innerHTML = [[mine.length, "resources"], [orgs, "organizations"], [self, "cite the verse themselves"]]
+    .map(([n, l]) => `<div class="fact"><b>${n}</b><span>${l}</span></div>`).join("");
+
+  const counts = Object.fromEntries(TYPES.map(t => [t, mine.filter(r => r.type === t).length]));
+  $("#chips").innerHTML = ["All", ...TYPES].filter(t => t === "All" || counts[t])
+    .map(t => `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === filter}">${esc(t)}<i>${t === "All" ? mine.length : counts[t]}</i></button>`).join("");
+
+  const q = query.trim().toLowerCase();
+  const shown = mine.filter(r => (filter === "All" || r.type === filter) &&
+    (!q || [r.name, r.where, r.sum, r.use, r.year].join(" ").toLowerCase().includes(q)));
+
+  $("#list").innerHTML = shown.length ? shown.map(r => `
+    <article class="res">
+      <h3>${esc(r.name)}</h3>
+      <div class="meta"><span>${esc(r.type)}</span>${r.where ? `<span>${esc(r.where)}</span>` : ""}${r.year ? `<span>${esc(r.year)}</span>` : ""}</div>
+      <p>${esc(r.sum)}</p>
+      <p class="use"><b>Link to the verse:</b> ${esc(r.use)}</p>
+      <div class="row">
+        <span class="tier ${r.tier}">${r.tier === "self" ? "Cites the verse itself" : "Documented by others"}</span>
+        <div class="src">${r.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`).join("")}</div>
+      </div>
+    </article>`).join("") : `<p class="empty">No matches.</p>`;
+
+  $("#words").innerHTML = P.words.map(w => `<li><b class="word">${esc(w.w)}</b><span>${esc(w.g)}</span></li>`).join("");
+  const li = x => `<li><b><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.r)}</a></b><span>${esc(x.n)}</span></li>`;
+  $("#related").innerHTML = P.related.map(li).join("");
+  $("#tools").innerHTML = P.tools.map(li).join("");
+}
+
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  filter = b.dataset.t; render();
+});
+$("#q").addEventListener("input", e => { query = e.target.value; render(); });
+window.addEventListener("hashchange", () => { filter = "All"; query = ""; $("#q").value = ""; render(); window.scrollTo(0, 0); });
+render();
+}
+</script>
+</body>
+</html>
